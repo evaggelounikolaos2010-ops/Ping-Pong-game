@@ -1,12 +1,17 @@
+#Classes
 class GameSprite(sprite.Sprite):
-#class constructor
-  def __init__(self, player_image, player_x, player_y, size_x, size_y, player_speed):
-      #call for the class (Sprite) constructor:
-      sprite.Sprite.__init__(self)
-      #every sprite must store the image property
-      self.image = transform.scale(image.load(player_image), (size_x, size_y))
-      self.speed = player_speed
-      #every sprite must have the rect property that represents the rectangle it is fitted in
-      self.rect = self.image.get_rect()
-      self.rect.x = player_x
-      self.rect.y = player_y
+    def __init__(self, color, player_x, player_y, player_speed, player_width, player_height):
+        super().__init__()
+
+
+class BallSprite(sprite.Sprite):
+    def __init__(self, ball_image, ball_x, ball_y, ball_width, ball_height):
+        super().__init__()
+        self.image = transform.scale(image.load(ball_image), (ball_width, ball_height))
+        self.rect = self.image.get_rect()
+        self.rect.x = ball_x
+        self.rect.y = ball_y
+
+
+    def reset(self):
+        window.blit(self.image, (self.rect.x, self.rect.y))
